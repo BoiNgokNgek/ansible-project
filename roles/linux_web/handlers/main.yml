@@ -1,0 +1,7 @@
+
+---
+- name: Restart company web container
+  community.docker.docker_container:
+    name: company-web
+    state: started
+    restart: true

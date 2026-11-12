@@ -1,0 +1,50 @@
+
+---
+- name: Configure Linux timezone
+  ansible.builtin.file:
+    src: /usr/share/zoneinfo/Asia/Ho_Chi_Minh
+    dest: /etc/localtime
+    state: link
+    force: true
+  become: true
+  when: ansible_os_family != "Windows"
+
+- name: Configure Linux timezone file
+  ansible.builtin.copy:
+    content: "Asia/Ho_Chi_Minh\n"
+    dest: /etc/timezone
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  when: ansible_os_family != "Windows"
+
+- name: Configure Linux security banner
+  ansible.builtin.copy:
+    content: |
+      ========================================
+      WARNING: AUTHORIZED ACCESS ONLY
+      This system is monitored and protected.
+      ========================================
+    dest: /etc/motd
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  when: ansible_os_family != "Windows"
+
+- name: Configure Windows security banner caption
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: legalnoticecaption
+    data: "SECURITY WARNING"
+    type: string
+  when: ansible_os_family == "Windows"
+
+- name: Configure Windows security banner message
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: legalnoticetext
+    data: "This system is for authorized users only."
+    type: string
+  when: ansible_os_family == "Windows"
