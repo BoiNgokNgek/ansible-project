@@ -1,0 +1,41 @@
+
+---
+- name: Install required packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - docker.io
+      - python3-docker
+    state: present
+    update_cache: true
+
+- name: Ensure Docker is running
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Create website directory
+  ansible.builtin.file:
+    path: /opt/company-web
+    state: directory
+    mode: '0755'
+
+- name: Deploy website HTML
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /opt/company-web/index.html
+    mode: '0644'
+  notify: Restart company web container
+
+- name: Run Nginx container
+  community.docker.docker_container:
+    name: company-web
+    image: nginx:latest
+    state: started
+    restart_policy: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - /opt/company-web:/usr/share/nginx/html:ro

@@ -1,0 +1,14 @@
+
+---
+- name: Configure all Linux servers
+  hosts: linux
+  become: true
+  roles:
+    - baseline
+    - linux_web
+
+- name: Configure all Windows servers
+  hosts: windows
+  roles:
+    - baseline
+    - windows_config

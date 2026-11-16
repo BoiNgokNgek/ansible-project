@@ -1,0 +1,26 @@
+
+---
+- name: Create CompanyData directory
+  ansible.windows.win_file:
+    path: C:\CompanyData
+    state: directory
+
+- name: Create company information file
+  ansible.windows.win_copy:
+    content: |
+      COMPANY DATA DIRECTORY
+      Managed automatically by Ansible.
+      Authorized access only.
+    dest: C:\CompanyData\README.txt
+
+- name: Ensure Windows Time service is running
+  ansible.windows.win_service:
+    name: W32Time
+    state: started
+    start_mode: auto
+
+- name: Ensure Windows Remote Management service is running
+  ansible.windows.win_service:
+    name: WinRM
+    state: started
+    start_mode: auto

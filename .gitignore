@@ -1,0 +1,19 @@
+
+# Plaintext credentials - never commit
+vault_to_encrypt.yml
+*.vault.plain
+*.secret
+.env
+
+# Temporary files
+*.retry
+*.log
+*.tmp
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor files
+.vscode/
+.idea/
