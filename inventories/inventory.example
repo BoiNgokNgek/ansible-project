@@ -1,0 +1,21 @@
+# INVENTORY MAU DA AN SECRET (INVENTORY EXAMPLE)
+# De tai 19: Tu dong hoa quan tri Windows va Linux bang Ansible - UTH
+
+[linux]
+linux01 ansible_host=192.168.10.x ansible_user=ansible
+linux02 ansible_host=192.168.10.x ansible_user=ansible
+
+[windows]
+win01 ansible_host=192.168.10.x
+
+[linux:vars]
+ansible_connection=ssh
+ansible_python_interpreter=/usr/bin/python3
+
+[windows:vars]
+ansible_user=Administrator
+ansible_password="{{ vault_ansible_password }}"
+ansible_connection=winrm
+ansible_winrm_transport=ntlm
+ansible_winrm_server_cert_validation=ignore
+ansible_port=5986

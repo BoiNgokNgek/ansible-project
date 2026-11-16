@@ -1,0 +1,16 @@
+---
+# ==============================================================================
+# PLAYBOOK MO PHONG LOI TAC VU (TASK FAILURE SIMULATION)
+# Muc dich: Chung minh co che Fail-fast va bao cao loi ro rang cua Ansible
+#
+# Thuc thi:
+# ansible-playbook test_failure.yml -i inventories/inventory.ini
+# ==============================================================================
+- name: Mo phong loi tren Linux
+  hosts: linux
+  become: true
+  tasks:
+    - name: Co tinh cai dat mot goi phan mem khong ton tai de kiem chung Fail-fast
+      ansible.builtin.apt:
+        name: goi_phan_mem_sieu_ao_tuong_khong_ton_tai_12345
+        state: present

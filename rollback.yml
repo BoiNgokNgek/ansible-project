@@ -1,0 +1,54 @@
+---
+# ==============================================================================
+# PLAYBOOK HOAN TAC CAU HINH (ROLLBACK TO CLEAN STATE)
+# De tai 19: Tu dong hoa quan tri Windows va Linux bang Ansible (UTH)
+#
+# Thuc thi:
+# ansible-playbook rollback.yml -i inventories/inventory.ini --ask-vault-pass
+# ==============================================================================
+
+- name: Rollback Linux servers to clean state
+  hosts: linux
+  become: true
+  tasks:
+    - name: 1. Dung va go bo Container company-web
+      community.docker.docker_container:
+        name: company-web
+        state: absent
+      ignore_errors: true
+
+    - name: 2. Xoa thu muc ma nguon web
+      ansible.builtin.file:
+        path: /opt/company-web
+        state: absent
+
+    - name: 3. Khoi phuc banner MOTD mac dinh
+      ansible.builtin.copy:
+        dest: /etc/motd
+        content: ""
+        mode: '0644'
+
+    - name: 4. Thong bao hoan tat Linux rollback
+      ansible.builtin.debug:
+        msg: "Rollback hoan tat tren Linux Node {{ inventory_hostname }}."
+
+- name: Rollback Windows servers to clean state
+  hosts: windows
+  tasks:
+    - name: 1. Xoa thu muc CompanyData
+      ansible.windows.win_file:
+        path: C:\CompanyData
+        state: absent
+
+    - name: 2. Xoa chinh sach phap ly trong Registry
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+        name: "{{ item }}"
+        state: absent
+      loop:
+        - legalnoticecaption
+        - legalnoticetext
+
+    - name: 3. Thong bao hoan tat Windows rollback
+      ansible.builtin.debug:
+        msg: "Rollback hoan tat tren Windows Node {{ inventory_hostname }}."
