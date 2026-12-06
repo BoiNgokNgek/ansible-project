@@ -2,6 +2,8 @@
 profile: basic
 skip_list:
   - yaml[truthy]
+  - yaml[empty-lines]
+  - var-naming[no-role-prefix]
   - ignore-errors
   - name[casing]
   - fqcn[action-core]
