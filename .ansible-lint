@@ -1,0 +1,7 @@
+---
+profile: basic
+skip_list:
+  - yaml[truthy]
+  - ignore-errors
+  - name[casing]
+  - fqcn[action-core]
