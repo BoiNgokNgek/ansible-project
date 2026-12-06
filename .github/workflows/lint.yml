@@ -1,0 +1,37 @@
+name: Ansible CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint-and-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Ansible and ansible-lint
+        run: |
+          python -m pip install --upgrade pip
+          pip install ansible-core ansible-lint
+
+      - name: Install required Ansible collections
+        run: |
+          ansible-galaxy collection install ansible.windows community.docker microsoft.ad
+
+      - name: Run ansible-lint
+        run: ansible-lint site.yml rollback.yml test_failure.yml
+
+      - name: Run syntax check
+        run: |
+          ansible-playbook site.yml -i inventories/inventory.example --syntax-check
+          ansible-playbook rollback.yml -i inventories/inventory.example --syntax-check
+          ansible-playbook test_failure.yml -i inventories/inventory.example --syntax-check

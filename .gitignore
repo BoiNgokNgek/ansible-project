@@ -1,25 +1,21 @@
-
-# Plaintext credentials - never commit
-vault_to_encrypt.yml
-*.vault.plain
-*.secret
-.env
-
-# Temporary files
+# Ansible
 *.retry
-*.log
-*.tmp
+.vault_pass
+vault_pass.txt
+inventories/inventory.ini
 
-# Python cache
+# Internal / School project notes (keep local, do not push to portfolio repo)
+KE_HOACH_NGAY_4.md
+presentation.md
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
 
-# Editor files
+# OS / Editor
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/
-
-# Nano and editor backup files
-*.save
-*.save.*
-*.swp
-*~

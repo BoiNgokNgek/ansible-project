@@ -1,0 +1,32 @@
+---
+# ==============================================================================
+# ROLE: windows_ad
+# Purpose: Provision Active Directory Domain Services (AD DS) and baseline OUs/Users
+# Note: Uses microsoft.ad collection (idempotent)
+# ==============================================================================
+
+- name: Ensure AD-Domain-Services feature is installed
+  ansible.windows.win_feature:
+    name: AD-Domain-Services
+    include_management_tools: yes
+    state: present
+
+- name: Configure Active Directory Domain Controller
+  microsoft.ad.domain:
+    dns_domain_name: "{{ ad_domain_name | default('corp.local') }}"
+    safe_mode_password: "{{ vault_ad_safemode_password | default('P@ssw0rd123!') }}"
+  register: ad_domain_result
+
+- name: Reboot server if AD DS promotion requires it
+  ansible.windows.win_reboot:
+    reboot_timeout: 600
+  when: ad_domain_result.reboot_required | default(false)
+
+- name: Ensure baseline Organizational Unit (OU) exists
+  microsoft.ad.ou:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - Engineering
+    - Operations
+  when: not ansible_check_mode

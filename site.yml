@@ -1,14 +1,29 @@
-
 ---
-- name: Configure all Linux servers
-  hosts: linux
-  become: true
+# ==============================================================================
+# PLAYBOOK CHÍNH TRIỂN KHAI TOÀN BỘ HỆ THỐNG (SITE.YML)
+# Đề tài 19: Tự động hóa quản trị Windows và Linux bằng Ansible (UTH)
+# ==============================================================================
+
+# 1. Cấu hình Baseline cho tất cả các máy trong hệ thống (Linux + Windows)
+- name: 1. Ap dung cau hinh Baseline cho toan bo he thong
+  hosts: all
+  gather_facts: yes
   roles:
     - baseline
+
+# 2. Cài đặt và cấu hình dịch vụ Web cho cụm Linux
+- name: 2. Trien khai Linux Web Server (Nginx)
+  hosts: linux
+  gather_facts: yes
+  become: yes
+  roles:
     - linux_web
 
-- name: Configure all Windows servers
+# 3. Cấu hình hệ thống, thư mục dữ liệu và Active Directory cho Windows
+- name: 3. Cau hinh may chu Windows & Active Directory
   hosts: windows
+  gather_facts: yes
   roles:
-    - baseline
     - windows_config
+    - role: windows_ad
+      tags: [ad]
